@@ -19,6 +19,25 @@ Disliked. Read it at the start and update it at the end.
 **No-copy rule:** take layout, motion and hover behaviour from references. Never take their text, logos, photos, award names
 or brand names. They are real businesses.
 
+## Step 0: Check your tools (before anything else)
+
+This skill needs three things. Check each one, then tell the owner in one short list what is ready and what is missing.
+
+1. **A design skill** for Step 5. Prefer `ui-ux-pro-max`. If it isn't installed, use `frontend-design`,
+   which ships in this same repo. If neither is loaded, ask before installing UI/UX Pro Max into the
+   project (project only, never global):
+   `npx --yes uipro-cli@2.2.3 init --ai opencode --offline`
+   (use `--ai claude` in Claude Code). Keep the version pin and `--offline`. Without `--offline` it
+   downloads the latest GitHub release instead of the reviewed packaged copy. It needs Node.js and Python 3.
+2. **A browser tool** for Step 4 screenshots, e.g. the Playwright MCP server (`npx -y @playwright/mcp@latest`).
+   Other options are the OpenCode desktop browser pane, or Claude in Chrome in Claude Code. If there is none,
+   the owner can take the screenshots instead (see Step 4).
+3. **Web search** for Step 2 (`websearch` plus `webfetch`). In OpenCode, `websearch` needs a provider:
+   OpenCode Web Search, or Exa / Tavily / Firecrawl / Parallel with an API key. If it's off, ask the owner
+   to turn it on (see the repo README). Do not run the research step on memory alone.
+
+Never install anything without the owner's OK. Never pipe a remote script into a shell.
+
 ## Step 1: Intake (ask, before any research)
 
 Read the ledger first. Then ask:
@@ -61,7 +80,7 @@ which sections to take from each (allow multiple picks).
 
 ## Step 4: Capture references
 
-For each picked section, open the site in a browser tool and screenshot ONLY that section:
+For each picked section, open the site in a browser tool (Playwright MCP by default) and screenshot ONLY that section:
 section by section, never the full page. If a reference lacks a section we need (e.g. pricing),
 suggest another site for that one section and capture it separately.
 
@@ -73,7 +92,9 @@ If you have no browser tool, ask the owner to take the screenshots and drop them
 
 ## Step 5: Build prompt
 
-Start the build with a design skill if one is installed (e.g. `ui-ux-pro-max` or `frontend-design`).
+Start the build by loading the design skill from Step 0: `ui-ux-pro-max` if it is installed, otherwise
+the bundled `frontend-design`. Use it for the style, palette, font pairing and UX checks, then follow
+this skill for the references and content.
 Then write the prompt:
 
 > Build a premium website for <shop> (<niche>, <city>). It should look expensive, modern and
